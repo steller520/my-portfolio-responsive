@@ -1,0 +1,784 @@
+/* ==========================================================
+   style.css: one stylesheet for every screen size
+   ----------------------------------------------------------
+   How it's organised (mobile-first):
+   1. Design tokens (CSS variables): colors, fonts, spacing
+   2. Base styles: these apply to ALL screens, phones first
+   3. Components: header, hero, cards, skills, form, footer
+   4. @media (min-width: 768px)  -> tablet changes only
+   5. @media (min-width: 1024px) -> desktop changes only
+   ========================================================== */
+
+
+/* ---------- 1. DESIGN TOKENS ---------- */
+/* Change a value here and it updates everywhere it's used. */
+.container {
+    /* Light theme */
+    --bg: #f7f7fb;
+    --surface: #ffffff;
+    --text: #1d1d2b;
+    --muted: #5d5f73;
+    --border: #e4e4ee;
+    --accent: #5b5fdb;          /* one main brand color */
+    --accent-2: #8f94fb;        /* lighter partner for gradients */
+    --accent-soft: #ecedff;     /* tinted background for chips */
+    --on-accent: #ffffff;       /* text color on top of the accent */
+    --shadow: 0 6px 24px rgba(29, 29, 43, 0.08);
+
+    /* Type */
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-heading: "Outfit", var(--font-body);
+
+    /* Spacing scale: reuse these instead of random px values */
+    --space-1: 0.5rem;
+    --space-2: 1rem;
+    --space-3: 1.5rem;
+    --space-4: 2rem;
+    --space-5: 3rem;
+    --space-6: 5rem;
+
+    --radius: 14px;
+    --max-width: 1120px;
+    --header-height: 64px;
+}
+
+/* Dark theme: when the checkbox is checked, just swap the colors.
+   Every component reads these variables, so nothing else has to change. */
+#mode-toggle:checked ~ .container {
+    --bg: #0f1020;
+    --surface: #181a2e;
+    --text: #eceefb;
+    --muted: #a3a6c2;
+    --border: #2a2d48;
+    --accent: #8b8ff8;
+    --accent-2: #b4b7ff;
+    --accent-soft: #23264a;
+    --on-accent: #0f1020;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+
+/* ---------- 2. BASE ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* Stops the sticky header from covering section titles when you click a nav link */
+    scroll-padding-top: var(--header-height);
+}
+
+body {
+    margin: 0;
+}
+
+.container {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.65;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    margin: 0 0 var(--space-2);
+}
+
+p {
+    margin: 0 0 var(--space-2);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: var(--accent);
+}
+
+/* Hides an element visually but keeps it usable (used for the checkboxes) */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.center {
+    text-align: center;
+    margin-top: var(--space-4);
+}
+
+
+/* ---------- 3. COMPONENTS ---------- */
+
+/* Sections: centred, limited width, sized by their content (no 100vh) */
+.section {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space-5) var(--space-2);
+}
+
+.section-title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);   /* grows smoothly with screen width */
+    text-align: center;
+}
+
+/* Small accent line under each section title */
+.section-title::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 4px;
+    margin: var(--space-1) auto 0;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.section-intro {
+    max-width: 60ch;   /* ~60 characters per line is easiest to read */
+    margin: 0 auto var(--space-4);
+    text-align: center;
+    color: var(--muted);
+}
+
+/* Reusable card */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: var(--space-3);
+}
+
+/* Buttons */
+.button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font: 600 0.95rem var(--font-body);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(91, 95, 219, 0.35);
+}
+
+.button-outline {
+    background: transparent;
+    color: var(--accent);
+}
+
+.button-outline:hover {
+    background: var(--accent-soft);
+}
+
+/* Keyboard users see where they are */
+a:focus-visible,
+.button:focus-visible,
+label:focus-visible {
+    outline: 3px solid var(--accent-2);
+    outline-offset: 3px;
+}
+
+/* --- Header --- */
+#header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-2);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px);    /* frosted-glass effect */
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-right: auto;    /* pushes everything else to the right */
+    text-decoration: none;
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--accent);
+}
+
+.title {
+    font: 700 1.25rem var(--font-heading);
+    color: var(--text);
+}
+
+/* Burger icon made from 3 spans */
+.burger-menu {
+    order: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.burger-menu span {
+    height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Turn the burger into an X when open */
+#toggle:checked + .burger-menu span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+#toggle:checked + .burger-menu span:nth-child(2) {
+    opacity: 0;
+}
+
+#toggle:checked + .burger-menu span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Phone nav: a dropdown panel, hidden until the burger is checked */
+#navbar {
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    display: none;
+}
+
+#toggle:checked ~ #navbar {
+    display: block;
+}
+
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: var(--space-1) 0;
+}
+
+.nav-links a {
+    display: block;
+    padding: 0.75rem var(--space-3);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+/* Dark mode switch */
+.slider {
+    order: 2;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 56px;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.slider svg {
+    display: block;
+}
+
+/* The round knob */
+.slider::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+    z-index: 1;
+}
+
+#mode-toggle:checked ~ .container .slider::before {
+    transform: translateX(26px);
+}
+
+/* --- Hero --- */
+.hero {
+    display: flex;
+    flex-direction: column-reverse;   /* photo on top on phones */
+    align-items: center;
+    gap: var(--space-4);
+    text-align: center;
+    padding-top: var(--space-5);
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    margin-bottom: var(--space-1);
+}
+
+.hero h1 {
+    font-size: clamp(2.25rem, 6vw, 3.75rem);
+}
+
+.lead {
+    font-size: 1.15rem;
+    color: var(--muted);
+    margin-bottom: var(--space-3);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+}
+
+.social-row,
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+/* White chip behind each icon so dark and coloured icons show in both themes */
+.socialicon {
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid var(--border);
+    transition: transform 0.2s;
+}
+
+.socialicon:hover {
+    transform: translateY(-3px);
+}
+
+.profile-picture {
+    width: min(260px, 70vw);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid var(--surface);
+    /* Gradient ring made with a second box-shadow */
+    box-shadow: 0 0 0 4px var(--accent), var(--shadow);
+    animation: popIn 0.8s ease-out both;
+}
+
+/* --- About --- */
+.about-grid {
+    display: grid;
+    gap: var(--space-4);
+    align-items: center;
+}
+
+.profile-picture2 {
+    width: min(280px, 80%);
+    margin: 0 auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.about-grid p {
+    color: var(--muted);
+    max-width: 65ch;
+}
+
+.about-grid h3 {
+    margin-top: var(--space-3);
+    font-size: 1.1rem;
+}
+
+/* Interest "chips" */
+.tags {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+}
+
+.tags li {
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* --- Skills --- */
+.skills-grid {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.skills-grid h3 {
+    font-size: 1.15rem;
+    margin-bottom: var(--space-3);
+}
+
+.bar + .bar {
+    margin-top: var(--space-2);
+}
+
+.bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+}
+
+.bar-label span:last-child {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.progress-bar {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.circles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: var(--space-3);
+}
+
+.circle-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    font-weight: 500;
+    text-align: center;
+}
+
+/* Circular progress with ONE element: a conic-gradient fills --p percent of the circle */
+.circular-progress {
+    --p: 50;
+    width: 110px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--accent-soft) 0);
+}
+
+/* Inner circle that turns the pie into a ring */
+.circular-progress span {
+    width: 80%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--surface);
+    display: grid;
+    place-items: center;
+    font: 700 1.3rem var(--font-heading);
+    color: var(--accent);
+}
+
+/* --- Card grid (certificates + projects) --- */
+.card-grid {
+    display: grid;
+    grid-template-columns: 1fr;   /* 1 column on phones */
+    gap: var(--space-3);
+}
+
+.certificate-card,
+.project-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+
+.certificate-card:hover,
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 14px 36px rgba(91, 95, 219, 0.25);
+}
+
+.card-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;   /* every image the same shape, so cards line up */
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.project-card:hover .card-image {
+    transform: scale(1.05);
+}
+
+.certificate-card > :not(img),
+.project-card > :not(img) {
+    margin-left: var(--space-3);
+    margin-right: var(--space-3);
+}
+
+.certificate-title,
+.project-title {
+    font-size: 1.15rem;
+    margin-top: var(--space-2);
+    margin-bottom: var(--space-1);
+}
+
+.certificate-details,
+.project-description {
+    color: var(--muted);
+    margin-bottom: var(--space-1);
+}
+
+.certificate-date,
+.project-message {
+    font-size: 0.85rem;
+    color: var(--muted);
+    opacity: 0.85;
+}
+
+.certificate-date {
+    margin-top: auto;   /* pushes the date to the bottom of the card */
+    padding-bottom: var(--space-3);
+}
+
+.project-link {
+    margin-top: auto;
+    padding-bottom: var(--space-3);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.project-link:hover {
+    text-decoration: underline;
+}
+
+/* --- Contact form --- */
+.contact-form {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.form-row {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.contact-form .button {
+    align-self: center;
+}
+
+/* --- Footer --- */
+#footer {
+    border-top: 1px solid var(--border);
+    padding: var(--space-4) var(--space-2);
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+#footer p {
+    margin: var(--space-2) 0 0;
+}
+
+
+/* ---------- 4. TABLET (768px and up) ---------- */
+/* Only what CHANGES goes here. Everything above still applies. */
+@media (min-width: 768px) {
+    .section {
+        padding: var(--space-6) var(--space-4);
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-row {
+        grid-template-columns: 1fr 1fr;   /* name + email side by side */
+    }
+
+    .about-grid {
+        grid-template-columns: 280px 1fr;
+    }
+
+    .profile-picture2 {
+        width: 100%;
+    }
+}
+
+
+/* ---------- 5. DESKTOP (1024px and up) ---------- */
+@media (min-width: 1024px) {
+    #header {
+        padding: 0 var(--space-4);
+    }
+
+    /* Hide the burger and show the nav inline */
+    .burger-menu {
+        display: none;
+    }
+
+    #navbar {
+        position: static;
+        display: block;
+        background: none;
+        border: 0;
+        box-shadow: none;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: var(--space-1);
+        padding: 0;
+    }
+
+    .nav-links a {
+        padding: 0.4rem 0.8rem;
+        border-radius: 999px;
+    }
+
+    .nav-links a:hover {
+        background: var(--accent-soft);
+    }
+
+    /* Hero: text left, photo right, fills most of the first screen */
+    .hero {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+        min-height: min(calc(90vh - var(--header-height)), 760px);
+    }
+
+    .hero-actions,
+    .social-row {
+        justify-content: flex-start;
+    }
+
+    .profile-picture {
+        width: 340px;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Respect people who turn off animations in their OS settings */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

@@ -4,11 +4,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Portfolio</title>
-  <link rel="stylesheet" href="css/laptop.css" />
-  <link rel="stylesheet" href="css/galaxy.css" />
-  <link rel="stylesheet" href="css/ipadmini.css" />
-  /* favicon */
+  <title>Shivam Negi | Portfolio</title>
+  <meta name="description" content="Portfolio of Shivam Negi: full stack web development, video editing and digital design." />
+
+  <!-- Fonts: Outfit for headings, Inter for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- One stylesheet for every screen size (mobile-first) -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Favicon -->
   <link rel="icon" type="image/png" href="images/icons/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="images/icons/favicon.svg" />
   <link rel="shortcut icon" href="images/icons/favicon.ico" />
@@ -17,98 +25,78 @@
 </head>
 
 <body>
-  <div class="wrapper">
-    <input type="checkbox" id="mode-toggle" checked />
-    <label for="mode-toggle" class="slider">
-      <span class="icon-sun">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="aquamarine" xmlns="http://www.w3.org/2000/svg">
-          <path
-            d="M12 4V2M12 22v-2M4.22 4.22l-1.42-1.42M19.78 19.78l-1.42-1.42M2 12H4m16 0h2M4.22 19.78l-1.42 1.42M19.78 4.22l-1.42 1.42M12 6a6 6 0 100 12 6 6 0 000-12z"
-            stroke="aquamarine" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </span>
-      <span class="icon-moon"><svg width="16" height="16" viewBox="0 0 24 24" fill="black"
-          xmlns="http://www.w3.org/2000/svg">
-          <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" stroke="black" stroke-width="1.5"
-            stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </span>
-    </label>
-    <div class="container">
-      <header id="header">
-        <a href="#home" class="logo-link">
-          <img src="images/logo/Shivam.png" alt="logo" class="logo" />
-        </a>
-        <h1 class="title">Shivam Negi</h1>
-        <nav id="navbar">
-          <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#certificates">Services</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </nav>
-        <div class="navbar-mobile">
-          <input type="checkbox" id="toggle" class="toggle" checked />
-          <label for="toggle" class="burger-menu">
-            <img src="images/icons/burger-bar.png" alt="burger menu" class="burger-menu" />
-          </label>
-          <nav class="nav-links-mobile">
-            <ul>
-              <li><a href="#home">Home</a></li>
-              <li><a href="#about">About</a></li>
-              <li><a href="#skills">Skills</a></li>
-              <li><a href="#certificates">Services</a></li>
-              <li><a href="#projects">Projects</a></li>
-              <li><a href="#contact">Contact</a></li>
-            </ul>
-          </nav>
-        </div>
-      </header>
-      <section id="home" class="section">
-        <h1 class="first">Home</h1>
-        <hr>
-        <div class="box">
-          <main id="home-main-content" class="main-content">
-            <img src="images/profile_pic/profile_pic.jpg"
-              alt="Shivam Negi smiling in a professional headshot, wearing a collared shirt, with a neutral background, conveying a friendly and approachable tone"
-              class="profile-picture" />
-            <div class="home-content">
-              <h1>Welcome to My Portfolio</h1>
-              <p>Discover my work and skills.</p>
-              <button class="button">Download Resume</button>
+  <!-- This checkbox must come BEFORE .container so the "~" sibling selector in CSS can react to it -->
+  <input type="checkbox" id="mode-toggle" class="visually-hidden" checked />
 
-              <div>
-                <span><img src="images/icons/facebook.svg" alt="Facebook logo in blue and white "
-                    class="socialicon" /></span>
-                <span><img src="images/icons/instagram.svg" alt="Instagram logo in blue and white"
-                    class="socialicon" /></span>
-                <span><img src="images/icons/twitter.svg" alt="Twitter logo in blue and white"
-                    class="socialicon" /></span>
-                <span><img src="images/icons/linkedin.png" alt="LinkedIn logo in blue and white"
-                    class="socialicon" /></span>
-              </div>
-            </div>
-          </main>
-          <aside id="home-sidebar" class="sidebar">
-            <h2>Quick Links</h2>
-            <ul>
-              <li><a href="#about">About Me</a></li>
-              <li><a href="#skills">Skills</a></li>
-              <li><a href="#certificates">Certificates</a></li>
-              <li><a href="#projects">Projects</a></li>
-              <li><a href="#contact">Contact Me</a></li>
-            </ul>
-          </aside>
+  <div class="container">
+    <header id="header">
+      <a href="#home" class="brand">
+        <img src="images/logo/Shivam.png" alt="Shivam logo" class="logo" />
+        <span class="title">Shivam Negi</span>
+      </a>
+
+      <!-- Burger menu (phones only): same checkbox trick, the nav comes after it -->
+      <input type="checkbox" id="toggle" class="visually-hidden" />
+      <label for="toggle" class="burger-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav id="navbar">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#certificates">Certificates</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <label for="mode-toggle" class="slider" aria-label="Toggle dark mode">
+        <span class="icon-sun">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M12 4V2M12 22v-2M4.22 4.22l-1.42-1.42M19.78 19.78l-1.42-1.42M2 12H4m16 0h2M4.22 19.78l-1.42 1.42M19.78 4.22l-1.42 1.42M12 6a6 6 0 100 12 6 6 0 000-12z"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="icon-moon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      </label>
+    </header>
+
+    <main>
+      <!-- HOME / HERO -->
+      <section id="home" class="section hero">
+        <div class="hero-text">
+          <p class="eyebrow">Hi, I'm Shivam Negi</p>
+          <h1>Welcome to My Portfolio</h1>
+          <p class="lead">Discover my work and skills.</p>
+          <div class="hero-actions">
+            <button class="button">Download Resume</button>
+            <a href="#contact" class="button button-outline">Contact Me</a>
+          </div>
+          <div class="social-row">
+            <a href="#" aria-label="Facebook"><img src="images/icons/facebook.svg" alt="" class="socialicon" /></a>
+            <a href="#" aria-label="Instagram"><img src="images/icons/instagram.svg" alt="" class="socialicon" /></a>
+            <a href="#" aria-label="Twitter"><img src="images/icons/twitter.svg" alt="" class="socialicon" /></a>
+            <a href="#" aria-label="LinkedIn"><img src="images/icons/linkedin.png" alt="" class="socialicon" /></a>
+          </div>
         </div>
+        <img src="images/profile_pic/profile_pic.jpg" alt="Shivam Negi smiling in a professional headshot"
+          class="profile-picture" />
       </section>
-      <hr>
+
+      <!-- ABOUT -->
       <section id="about" class="section">
-        <h1>About Me</h1>
-        <div class="box">
-          <main class="main-content">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+          <img src="images/profile_pic/profile_pic2.jpg" alt="Shivam Negi" class="profile-picture2" />
+          <div>
             <p>
               I’m a passionate and detail-oriented individual with a strong interest in technology, creativity, and
               continuous learning. With a growing skill set in full stack web development, video editing, and digital
@@ -117,243 +105,183 @@
               environments and value innovation, problem-solving, and efficiency. My goal is to contribute meaningfully
               to modern tech-driven teams while constantly evolving as a learner and creator.
             </p>
-            <button class="button">Read More</button>
-          </main>
-          <aside class="sidebar">
-            <img src="images/profile_pic/profile_pic2.jpg" class="profile-picture2" />
-            <h2>My Interests</h2>
-            <ul>
+            <h3>My Interests</h3>
+            <ul class="tags">
               <li>Web Development</li>
               <li>Design</li>
               <li>Programming</li>
               <li>Traveling</li>
             </ul>
-          </aside>
+            <button class="button">Read More</button>
+          </div>
         </div>
       </section>
-      <hr>
-      <section id="skills" class="section">
-        <h1>Skills</h1>
-        <div class="box">
-          <main id="skils-main-content" class="main-content">
-            <p>Details about my skills.</p>
-            <div class="skills-container box">
-              <div class="progress-bar-container">
-                <div class="bar">
-                  <label for="HTML-bar">HTML</label>
-                  <div id="HTML-bar" class="progress-bar">
-                    <div class="progress-bar-fill" style="width: 70%"></div>
-                  </div>
-                </div>
-                <div class="bar">
-                  <label for="CSS-bar">CSS</label>
-                  <div id="CSS-bar" class="progress-bar">
-                    <div class="progress-bar-fill" style="width: 70%"></div>
-                  </div>
-                </div>
-                <div class="bar">
-                  <label for="JS-bar">JavaScript</label>
-                  <div id="JS-bar" class="progress-bar">
-                    <div class="progress-bar-fill" style="width: 70%"></div>
-                  </div>
-                </div>
-                <div class="bar">
-                  <label for="React-bar">React</label>
-                  <div id="React-bar" class="progress-bar">
-                    <div class="progress-bar-fill" style="width: 70%"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="circular-progress-container">
-                <div class="circle-bar">
-                  <label for="Communication">Communication</label>
-                  <div id="Communication" class="circular-progress">
-                    <div class="circle">
-                      <div class="mask full"></div>
-                      <div class="mask half"></div>
-                      <div class="inside-circle">70%</div>
-                    </div>
-                  </div>
-                </div>
-                <div class="circle-bar">
-                  <label for="Teamwork">Teamwork</label>
-                  <div id="Teamwork" class="circular-progress">
-                    <div class="circle">
-                      <div class="mask full"></div>
-                      <div class="mask half"></div>
-                      <div class="inside-circle">70%</div>
-                    </div>
-                  </div>
-                </div>
-                <div class="circle-bar">
-                  <label for="Problem-Solving">Problem Solving</label>
-                  <div id="Problem-Solving" class="circular-progress">
-                    <div class="circle">
-                      <div class="mask full"></div>
-                      <div class="mask half"></div>
-                      <div class="inside-circle">70%</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </main>
-          <aside class="sidebar">
-            <h2>Technical Skills</h2>
-            <ul>
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>JavaScript</li>
-              <li>React</li>
-            </ul>
-            <h2>Soft Skills</h2>
-            <ul>
-              <li>Communication</li>
-              <li>Teamwork</li>
-              <li>Problem Solving</li>
-            </ul>
-          </aside>
-        </div>
-      </section>
-      <hr>
-      <section id="certificates" class="section">
-        <h1>Certificates</h1>
-        <div class="box">
-          <main class="certifates-main-content">
-            <p>
-              Details about my certifications and achievements. Lorem ipsum
-              dolor sit amet, consectetur adipisicing elit. Facilis,
-              accusantium rerum perferendis odio iusto quam aliquid eligendi
-              laborum beatae odit! Dignissimos eveniet ab ad fugiat nesciunt
-              nihil voluptatum natus libero.
-            <div class="certificate-cards">
-              <div class="certificate-card">
-                <img src="images/certificates/certificate1.png" alt="Certificate 1" class="certificate-image" />
-                <div class="certificate-title">Certificate Title 1</div>
-                <div class="certificate-details">Description or details about Certificate 1.</div>
-                <div class="certificate-date">Issued: Jan 2023</div>
-              </div>
-              <div class="certificate-card">
-                <img src="images/certificates/certificate2.jpg" alt="Certificate 2" class="certificate-image" />
-                <div class="certificate-title">Certificate Title 2</div>
-                <div class="certificate-details">Description or details about Certificate 2.</div>
-                <div class="certificate-date">Issued: Mar 2023</div>
-              </div>
-              <div class="certificate-card">
-                <img src="images/certificates/certificate3.jpg" alt="Certificate 3" class="certificate-image" />
-                <div class="certificate-title">Certificate Title 3</div>
-                <div class="certificate-details">Description or details about Certificate 3.</div>
-                <div class="certificate-date">Issued: Jun 2023</div>
-              </div>
-            </div>
-            </p>
-            <button class="button" id="certificate-card-button">Certification</button>
 
-          </main>
+      <!-- SKILLS -->
+      <section id="skills" class="section">
+        <h2 class="section-title">Skills</h2>
+        <p class="section-intro">Details about my skills.</p>
+        <div class="skills-grid">
+          <div class="card">
+            <h3>Technical Skills</h3>
+            <!-- Change the width % to change each bar -->
+            <div class="bar">
+              <div class="bar-label"><span>HTML</span><span>70%</span></div>
+              <div class="progress-bar"><div class="progress-bar-fill" style="width: 70%"></div></div>
+            </div>
+            <div class="bar">
+              <div class="bar-label"><span>CSS</span><span>70%</span></div>
+              <div class="progress-bar"><div class="progress-bar-fill" style="width: 70%"></div></div>
+            </div>
+            <div class="bar">
+              <div class="bar-label"><span>JavaScript</span><span>70%</span></div>
+              <div class="progress-bar"><div class="progress-bar-fill" style="width: 70%"></div></div>
+            </div>
+            <div class="bar">
+              <div class="bar-label"><span>React</span><span>70%</span></div>
+              <div class="progress-bar"><div class="progress-bar-fill" style="width: 70%"></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Soft Skills</h3>
+            <!-- Change --p (0 to 100) to change each circle -->
+            <div class="circles">
+              <div class="circle-bar">
+                <div class="circular-progress" style="--p: 70"><span>70%</span></div>
+                <span>Communication</span>
+              </div>
+              <div class="circle-bar">
+                <div class="circular-progress" style="--p: 70"><span>70%</span></div>
+                <span>Teamwork</span>
+              </div>
+              <div class="circle-bar">
+                <div class="circular-progress" style="--p: 70"><span>70%</span></div>
+                <span>Problem Solving</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
-      <hr>
+
+      <!-- CERTIFICATES -->
+      <section id="certificates" class="section">
+        <h2 class="section-title">Certificates</h2>
+        <p class="section-intro">
+          Details about my certifications and achievements. Lorem ipsum
+          dolor sit amet, consectetur adipisicing elit. Facilis,
+          accusantium rerum perferendis odio iusto quam aliquid eligendi
+          laborum beatae odit! Dignissimos eveniet ab ad fugiat nesciunt
+          nihil voluptatum natus libero.
+        </p>
+        <div class="card-grid">
+          <article class="card certificate-card">
+            <img src="images/certificates/certificate1.png" alt="Certificate 1" class="card-image" />
+            <h3 class="certificate-title">Certificate Title 1</h3>
+            <p class="certificate-details">Description or details about Certificate 1.</p>
+            <p class="certificate-date">Issued: Jan 2023</p>
+          </article>
+          <article class="card certificate-card">
+            <img src="images/certificates/certificate2.jpg" alt="Certificate 2" class="card-image" />
+            <h3 class="certificate-title">Certificate Title 2</h3>
+            <p class="certificate-details">Description or details about Certificate 2.</p>
+            <p class="certificate-date">Issued: Mar 2023</p>
+          </article>
+          <article class="card certificate-card">
+            <img src="images/certificates/certificate3.jpg" alt="Certificate 3" class="card-image" />
+            <h3 class="certificate-title">Certificate Title 3</h3>
+            <p class="certificate-details">Description or details about Certificate 3.</p>
+            <p class="certificate-date">Issued: Jun 2023</p>
+          </article>
+        </div>
+        <div class="center">
+          <button class="button button-outline">Certification</button>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
       <section id="projects" class="section">
-        <h1>Projects</h1>
-        <div class="box">
-          <div class="projects-grid">
-            <div class="project-card">
-              <img src="images/projects/project1.png" alt="Project 1" class="project-image" />
-              <h3 class="project-title">Project Title 1</h3>
-              <p class="project-description">Short description of project 1.</p>
-              <a href="#" class="project-link">View Details</a>
-              <div class="project-message">More info about Project 1</div>
-            </div>
-            <div class="project-card">
-              <img src="images/projects/project2.jpg" alt="Project 2" class="project-image" />
-              <h3 class="project-title">Project Title 2</h3>
-              <p class="project-description">Short description of project 2.</p>
-              <a href="#" class="project-link">View Details</a>
-              <div class="project-message">More info about Project 2</div>
-            </div>
-            <div class="project-card">
-              <img src="images/projects/project3.jpg" alt="Project 3" class="project-image" />
-              <h3 class="project-title">Project Title 3</h3>
-              <p class="project-description">Short description of project 3.</p>
-              <a href="#" class="project-link">View Details</a>
-              <div class="project-message">More info about Project 3</div>
-            </div>
-            <div class="project-card">
-              <img src="images/projects/project4.jpg" alt="Project 4" class="project-image" />
-              <h3 class="project-title">Project Title 4</h3>
-              <p class="project-description">Short description of project 4.</p>
-              <a href="#" class="project-link">View Details</a>
-              <div class="project-message">More info about Project 4</div>
-            </div>
-            <div class="project-card">
-              <img src="images/projects/project5.jpg" alt="Project 5" class="project-image" />
-              <h3 class="project-title">Project Title 5</h3>
-              <p class="project-description">Short description of project 5.</p>
-              <a href="#" class="project-link">View Details</a>
-              <div class="project-message">More info about Project 5</div>
-            </div>
-            <div class="project-card">
-              <img src="images/projects/project6.jpg" alt="Project 6" class="project-image" />
-              <h3 class="project-title">Project Title 6</h3>
-              <p class="project-description">Short description of project 6.</p>
-              <a href="#" class="project-link">View Details</a>
-              <div class="project-message">More info about Project 6</div>
-            </div>
-          </div>
+        <h2 class="section-title">Projects</h2>
+        <div class="card-grid">
+          <article class="card project-card">
+            <img src="images/projects/project1.png" alt="Project 1" class="card-image" />
+            <h3 class="project-title">Project Title 1</h3>
+            <p class="project-description">Short description of project 1.</p>
+            <p class="project-message">More info about Project 1</p>
+            <a href="#" class="project-link">View Details &rarr;</a>
+          </article>
+          <article class="card project-card">
+            <img src="images/projects/project2.jpg" alt="Project 2" class="card-image" />
+            <h3 class="project-title">Project Title 2</h3>
+            <p class="project-description">Short description of project 2.</p>
+            <p class="project-message">More info about Project 2</p>
+            <a href="#" class="project-link">View Details &rarr;</a>
+          </article>
+          <article class="card project-card">
+            <img src="images/projects/project3.jpg" alt="Project 3" class="card-image" />
+            <h3 class="project-title">Project Title 3</h3>
+            <p class="project-description">Short description of project 3.</p>
+            <p class="project-message">More info about Project 3</p>
+            <a href="#" class="project-link">View Details &rarr;</a>
+          </article>
+          <article class="card project-card">
+            <img src="images/projects/project4.jpg" alt="Project 4" class="card-image" />
+            <h3 class="project-title">Project Title 4</h3>
+            <p class="project-description">Short description of project 4.</p>
+            <p class="project-message">More info about Project 4</p>
+            <a href="#" class="project-link">View Details &rarr;</a>
+          </article>
+          <article class="card project-card">
+            <img src="images/projects/project5.jpg" alt="Project 5" class="card-image" />
+            <h3 class="project-title">Project Title 5</h3>
+            <p class="project-description">Short description of project 5.</p>
+            <p class="project-message">More info about Project 5</p>
+            <a href="#" class="project-link">View Details &rarr;</a>
+          </article>
+          <article class="card project-card">
+            <img src="images/projects/project6.jpg" alt="Project 6" class="card-image" />
+            <h3 class="project-title">Project Title 6</h3>
+            <p class="project-description">Short description of project 6.</p>
+            <p class="project-message">More info about Project 6</p>
+            <a href="#" class="project-link">View Details &rarr;</a>
+          </article>
         </div>
       </section>
-      <hr>
+
+      <!-- CONTACT -->
       <section id="contact" class="section">
-        <h1>Contact Me</h1>
-        <div class="box">
-          <p>How to get in touch with me.</p>
-          <div class="contact-form-container">
-            <form class="contact-form">
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="name">Name:</label>
-                  <input type="text" id="name" name="name" required />
-                </div>
-                <div class="form-group">
-                  <label for="email">Email:</label>
-                  <input type="email" id="email" name="email" required />
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="form-group full-width">
-                  <label for="message">Message:</label>
-                  <textarea id="message" name="message" rows="6" required></textarea>
-                </div>
-              </div>
-              <div class="form-row">
-                <button type="submit" class="button">Send Message</button>
-              </div>
-            </form>
+        <h2 class="section-title">Contact Me</h2>
+        <p class="section-intro">How to get in touch with me.</p>
+        <form class="contact-form card">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required />
+            </div>
           </div>
-        </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+          </div>
+          <button type="submit" class="button">Send Message</button>
+        </form>
       </section>
-      <footer id="footer">
-        <p>&copy; 2023 My Portfolio. All rights reserved.</p>
-        <div class="social-links" style="background-color: aqua ;width: 100%; height: 2.5em;">
-          <a href="" title="LinkedIn">
-            <img src="images/icons/linkedin.png" alt="LinkedIn" class="socialicon" />
-          </a>
-          <a href="" title="GitHub">
-            <img src="images/icons/github.svg" alt="GitHub" class="socialicon" />
-          </a>
-          <a href="" title="Twitter">
-            <img src="images/icons/twitter.svg" alt="Twitter" class="socialicon" />
-          </a>
-          <a href="tel:+1234567890" class="button" title="Call">
-            <img src="images/icons/phone.svg" alt="Call" class="socialicon" />
-          </a>
-          <a href="mailto:shivamnegi571@gmail.com" class="button" title="Email">
-            <img src="images/icons/email.svg" alt="Email" class="socialicon" />
-          </a>
-        </div>
-      </footer>
-    </div>
-  </div>
+    </main>
+
+    <footer id="footer">
+      <div class="social-links">
+        <a href="" title="LinkedIn"><img src="images/icons/linkedin.png" alt="LinkedIn" class="socialicon" /></a>
+        <a href="" title="GitHub"><img src="images/icons/github.svg" alt="GitHub" class="socialicon" /></a>
+        <a href="" title="Twitter"><img src="images/icons/twitter.svg" alt="Twitter" class="socialicon" /></a>
+        <a href="tel:+1234567890" title="Call"><img src="images/icons/phone.svg" alt="Call" class="socialicon" /></a>
+        <a href="mailto:shivamnegi571@gmail.com" title="Email"><img src="images/icons/email.svg" alt="Email"
+            class="socialicon" /></a>
+      </div>
+      <p>&copy; 2023 My Portfolio. All rights reserved.</p>
+    </footer>
   </div>
 </body>
 
