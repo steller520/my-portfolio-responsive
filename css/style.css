@@ -482,17 +482,44 @@ label:focus-visible {
     font-size: 0.9rem;
 }
 
-.progress-bar {
+/* <meter> styling
+   1. appearance: none removes the browser's default look
+   2. Chrome/Edge/Safari and Firefox use different pseudo-elements for the
+      filled part, so we style both (they must be in SEPARATE rules,
+      because a browser drops a whole rule if it doesn't know one selector) */
+.meter-track {
     height: 10px;
     border-radius: 999px;
-    background: var(--accent-soft);
-    overflow: hidden;
+    background: var(--accent-soft);   /* the empty part of the bar */
+    /* "clip" not "hidden": overflow:hidden secretly makes this a scroll
+       container, and view() would then track IT instead of the page */
+    overflow: clip;
 }
 
-.progress-bar-fill {
+.meter-track meter {
+    display: block;
+    width: 100%;
     height: 100%;
-    border-radius: inherit;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    border: 0;
+}
+
+.meter-track meter::-webkit-meter-bar {
+    background: transparent;
+    border: 0;
+    height: 100%;
+}
+
+.meter-track meter::-webkit-meter-optimum-value {
     background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border-radius: 999px;
+}
+
+.meter-track meter::-moz-meter-bar {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border-radius: 999px;
 }
 
 .circles {
@@ -511,9 +538,16 @@ label:focus-visible {
     text-align: center;
 }
 
+/* @property tells the browser --p is a NUMBER (not just text),
+   which is what lets it animate smoothly from 0 to the value */
+@property --p {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+}
+
 /* Circular progress with ONE element: a conic-gradient fills --p percent of the circle */
 .circular-progress {
-    --p: 50;
     width: 110px;
     aspect-ratio: 1;
     border-radius: 50%;
@@ -669,6 +703,44 @@ label:focus-visible {
 
 #footer p {
     margin: var(--space-2) 0 0;
+}
+
+
+/* --- Scroll-driven skill animations ---
+   animation-timeline: view() links the animation to SCROLLING instead of time:
+   0% = element just entering the screen, 100% = fully scrolled past.
+   animation-range picks which part of that journey plays the animation.
+   @supports means browsers without this feature skip it and just show full bars. */
+@supports (animation-timeline: view()) {
+    .meter-track meter {
+        animation: reveal-bar linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 45%;
+    }
+
+    .circular-progress {
+        animation: fill-circle linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 45%;
+    }
+}
+
+/* clip-path hides the bar from the right, then uncovers it */
+@keyframes reveal-bar {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* Only "from" is given, so it animates to the --p set in the HTML */
+@keyframes fill-circle {
+    from {
+        --p: 0;
+    }
 }
 
 
