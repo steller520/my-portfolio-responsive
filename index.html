@@ -7,10 +7,10 @@
   <title>Shivam Negi | Portfolio</title>
   <meta name="description" content="Portfolio of Shivam Negi: full stack web development, video editing and digital design." />
 
-  <!-- Fonts: Outfit for headings, Inter for body text -->
+  <!-- Fonts: Outfit for headings, Inter for body text, JetBrains Mono for the typewriter line -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Outfit:wght@500;600;700&display=swap"
     rel="stylesheet" />
 
   <!-- One stylesheet for every screen size (mobile-first) -->
@@ -41,9 +41,9 @@
           </defs>
           <rect x="1" y="1" width="62" height="62" rx="16" class="logo-tile" />
           <g class="logo-mark">
-            <path d="M21 25L14 32L21 39" />
-            <path d="M43 25L50 32L43 39" />
-            <path d="M36.1 25.6A4.5 4.5 0 1 0 32 32A4.5 4.5 0 1 1 27.9 38.4" />
+            <path d="M21 25L14 32L21 39" pathLength="1" />
+            <path d="M43 25L50 32L43 39" pathLength="1" />
+            <path d="M36.1 25.6A4.5 4.5 0 1 0 32 32A4.5 4.5 0 1 1 27.9 38.4" pathLength="1" />
           </g>
         </svg>
         <span class="title">Shivam Negi</span>
@@ -86,9 +86,11 @@
     <main>
       <!-- HOME / HERO -->
       <section id="home" class="section hero">
+        <!-- Decorative blurred shapes that float behind the hero -->
+        <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
         <div class="hero-text">
-          <p class="eyebrow">Hi, I'm Shivam Negi</p>
-          <h1>Welcome to My Portfolio</h1>
+          <p class="eyebrow"><span class="typewriter">Hi, I'm Shivam Negi</span></p>
+          <h1>Welcome to My <span class="gradient-text">Portfolio</span></h1>
           <p class="lead">Discover my work and skills.</p>
           <div class="hero-actions">
             <button class="button">Download Resume</button>
@@ -101,8 +103,10 @@
             <a href="#" aria-label="LinkedIn"><img src="images/icons/linkedin.png" alt="" class="socialicon" /></a>
           </div>
         </div>
-        <img src="images/profile_pic/profile_pic.jpg" alt="Shivam Negi smiling in a professional headshot"
-          class="profile-picture" />
+        <div class="photo-ring">
+          <img src="images/profile_pic/profile_pic.jpg" alt="Shivam Negi smiling in a professional headshot"
+            class="profile-picture" />
+        </div>
       </section>
 
       <!-- ABOUT -->

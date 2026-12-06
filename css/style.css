@@ -31,6 +31,7 @@
     /* Type */
     --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-heading: "Outfit", var(--font-body);
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
     /* Spacing scale: reuse these instead of random px values */
     --space-1: 0.5rem;
@@ -89,6 +90,9 @@ body {
     font-size: 1rem;
     line-height: 1.65;
     transition: background-color 0.3s, color 0.3s;
+    /* "clip" hides the floating blobs that poke past the screen edge,
+       without breaking the sticky header (overflow: hidden would) */
+    overflow-x: clip;
 }
 
 h1,
@@ -435,10 +439,8 @@ label:focus-visible {
     aspect-ratio: 1;
     object-fit: cover;
     border-radius: 50%;
-    border: 6px solid var(--surface);
-    /* Gradient ring made with a second box-shadow */
-    box-shadow: 0 0 0 4px var(--accent), var(--shadow);
-    animation: popIn 0.8s ease-out both;
+    border: 6px solid var(--bg);   /* gap between the photo and the spinning ring */
+    position: relative;            /* sits above the ring (::before) */
 }
 
 /* --- About --- */
@@ -771,6 +773,289 @@ label:focus-visible {
 @keyframes fill-circle {
     from {
         --p: 0;
+    }
+}
+
+
+/* ==========================================================
+   CSS ANIMATION SHOWCASE
+   Everything below is pure CSS: no JavaScript at all.
+   ========================================================== */
+
+/* --- 1. Hero entrance: each child rises in, one after another ---
+   --i is a custom property used as a counter for the delay */
+.hero-text > * {
+    animation: rise 0.7s cubic-bezier(.2, .8, .2, 1) both;
+    animation-delay: calc(var(--i, 0) * 120ms + 200ms);
+}
+
+.hero-text > :nth-child(1) { --i: 0; }
+.hero-text > :nth-child(2) { --i: 1; }
+.hero-text > :nth-child(3) { --i: 2; }
+.hero-text > :nth-child(4) { --i: 3; }
+.hero-text > :nth-child(5) { --i: 4; }
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        translate: 0 24px;
+    }
+}
+
+/* --- 2. Typewriter: width grows one character at a time ---
+   "ch" = width of one character in a monospace font, so 19ch = 19 letters.
+   steps(19) jumps instead of sliding, which is what makes it "type". */
+.eyebrow {
+    font-family: var(--font-mono);
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.typewriter {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    vertical-align: bottom;
+    border-right: 2px solid var(--accent);   /* the blinking caret */
+    width: 19ch;
+    animation:
+        typing 1.6s steps(19) 0.6s both,
+        caret 0.8s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0; }
+}
+
+@keyframes caret {
+    50% { border-color: transparent; }
+}
+
+/* --- 3. Shimmering gradient text ---
+   The gradient is painted as a background, clipped to the letters,
+   and its position slides back and forth forever. */
+.gradient-text {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), #ff9ec7, var(--accent));
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 6s ease-in-out infinite alternate;
+}
+
+@keyframes shimmer {
+    to { background-position: 100% 0; }
+}
+
+/* --- 4. Floating blurred blobs behind the hero --- */
+.hero {
+    position: relative;
+    isolation: isolate;   /* keeps the blobs' z-index: -1 inside the hero */
+}
+
+.blobs span {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    /* A radial gradient that fades to transparent looks like a soft glow,
+       and is much lighter for the browser than filter: blur() */
+    background: radial-gradient(circle closest-side, var(--blob), transparent);
+    opacity: 0.5;
+    animation: float 14s ease-in-out infinite alternate;
+}
+
+.blobs span:nth-child(1) {
+    width: 460px; height: 460px;
+    --blob: var(--accent);
+    top: 5%; left: -5%;
+}
+
+.blobs span:nth-child(2) {
+    width: 380px; height: 380px;
+    --blob: #ff9ec7;
+    bottom: 0; right: 10%;
+    animation-duration: 18s;
+    animation-delay: -5s;   /* negative delay = start part-way through */
+}
+
+.blobs span:nth-child(3) {
+    width: 300px; height: 300px;
+    --blob: var(--accent-2);
+    top: 40%; left: 45%;
+    animation-duration: 11s;
+}
+
+@keyframes float {
+    50% { translate: 40px -30px; scale: 1.1; }
+    100% { translate: -30px 20px; scale: 0.95; }
+}
+
+/* --- 5. Spinning gradient ring around the photo ---
+   @property makes --angle animatable, so the conic-gradient can rotate */
+@property --angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.photo-ring {
+    position: relative;
+    border-radius: 50%;
+    animation: popIn 0.8s ease-out both, bob 6s ease-in-out 1s infinite;
+}
+
+.photo-ring::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: conic-gradient(from var(--angle), var(--accent), var(--accent-2), #ff9ec7, transparent 70%, var(--accent));
+    animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+    to { --angle: 360deg; }
+}
+
+@keyframes bob {
+    50% { translate: 0 -12px; }
+}
+
+/* --- 6. Logo draws itself on page load ---
+   pathLength="1" (in the HTML) makes every path "1 unit" long,
+   so a dash of 1 with offset 1 = invisible, offset 0 = fully drawn */
+.logo-mark path {
+    stroke-dasharray: 1;
+    animation: draw 1.2s ease-out 0.3s both;
+}
+
+.logo-mark path:nth-child(2) { animation-delay: 0.45s; }
+.logo-mark path:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}
+
+.brand:hover .logo {
+    animation: wiggle 0.5s ease;
+}
+
+@keyframes wiggle {
+    25% { rotate: -8deg; }
+    75% { rotate: 8deg; }
+}
+
+/* --- 7. Nav links: underline grows from the centre --- */
+.nav-links a {
+    position: relative;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    bottom: 4px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    scale: 0 1;   /* squashed to nothing horizontally */
+    transition: scale 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    scale: 1 1;
+}
+
+/* --- 8. Light "shine" that sweeps across buttons and cards on hover --- */
+.button,
+.project-card,
+.certificate-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.button::after,
+.project-card::after,
+.certificate-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: skewX(-20deg);
+    pointer-events: none;   /* so it never blocks clicks */
+}
+
+.button:hover::after,
+.project-card:hover::after,
+.certificate-card:hover::after {
+    left: 130%;
+    transition: left 0.7s ease;
+}
+
+/* Interest chips pop on hover */
+.tags li {
+    transition: translate 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.tags li:hover {
+    translate: 0 -3px;
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+/* Smooth theme switch for cards and inputs too */
+.card,
+#header,
+.contact-form input,
+.contact-form textarea {
+    transition: background-color 0.3s, border-color 0.3s, transform 0.25s, box-shadow 0.25s;
+}
+
+/* --- 9. Scroll-driven effects (Chrome/Edge; others just skip them) --- */
+@supports (animation-timeline: scroll()) {
+
+    /* Reading-progress bar under the header: scroll() = whole-page scroll */
+    #header::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2), #ff9ec7);
+        transform-origin: left;
+        animation: grow-x linear both;
+        animation-timeline: scroll(root);
+    }
+
+    /* Titles, cards and the about section fade + slide in as they enter.
+       We animate "translate" (not "transform") so it doesn't fight the
+       cards' hover "transform". */
+    .section-title,
+    .section-intro,
+    .card,
+    .about-grid > * {
+        animation: reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 25%;
+    }
+}
+
+@keyframes grow-x {
+    from { scale: 0 1; }
+    to { scale: 1 1; }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        translate: 0 40px;
+        scale: 0.96;
     }
 }
 
