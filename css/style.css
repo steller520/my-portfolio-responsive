@@ -666,9 +666,35 @@ label:focus-visible {
     padding-bottom: var(--space-3);
 }
 
-.project-link {
-    margin-top: auto;
+/* Small tech-stack chips on each project card */
+.tech {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0;
+    margin-bottom: var(--space-2);
+}
+
+.tech li {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.project-links {
+    margin-top: auto;   /* pushes links to the bottom so all cards line up */
     padding-bottom: var(--space-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.project-link {
     font-weight: 600;
     text-decoration: none;
 }
