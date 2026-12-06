@@ -704,6 +704,42 @@ label:focus-visible {
     margin-bottom: var(--space-1);
 }
 
+/* Compact list of extra certificates: auto-fill makes as many
+   columns as fit, each at least 260px wide. No media query needed! */
+.more-certs {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--space-2);
+}
+
+.more-certs li {
+    display: flex;
+    flex-direction: column;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    background: var(--surface);
+    transition: translate 0.2s, border-color 0.2s;
+}
+
+.more-certs li:hover {
+    translate: 0 -3px;
+    border-color: var(--accent);
+}
+
+.more-title {
+    font-weight: 600;
+}
+
+.more-meta {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
 /* Small tech-stack chips on each project card */
 .tech {
     list-style: none;
