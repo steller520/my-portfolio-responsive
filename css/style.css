@@ -24,6 +24,9 @@
     --accent-soft: #ecedff;     /* tinted background for chips */
     --on-accent: #ffffff;       /* text color on top of the accent */
     --shadow: 0 6px 24px rgba(29, 29, 43, 0.08);
+    --logo-tile: #ecedff;       /* logo background */
+    --logo-from: #4f53d1;       /* logo gradient start */
+    --logo-to: #7b80f5;         /* logo gradient end */
 
     /* Type */
     --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -55,6 +58,9 @@
     --accent-soft: #23264a;
     --on-accent: #0f1020;
     --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    --logo-tile: #15172b;
+    --logo-from: #6d71f0;
+    --logo-to: #a5a8ff;
 }
 
 
@@ -225,6 +231,31 @@ label:focus-visible {
 .logo {
     width: 40px;
     height: 40px;
+    flex-shrink: 0;
+}
+
+/* Because the SVG is inline, CSS can style its parts just like HTML */
+.logo-stop-1 {
+    stop-color: var(--logo-from);
+}
+
+.logo-stop-2 {
+    stop-color: var(--logo-to);
+}
+
+.logo-tile {
+    fill: var(--logo-tile);
+    stroke: url(#logo-gradient);
+    stroke-width: 2;
+    transition: fill 0.3s;
+}
+
+.logo-mark {
+    fill: none;
+    stroke: url(#logo-gradient);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .title {
