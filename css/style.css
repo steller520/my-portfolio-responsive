@@ -1,0 +1,1355 @@
+/* ==========================================================
+   style.css: one stylesheet for every screen size
+   ----------------------------------------------------------
+   How it's organised (mobile-first):
+   1. Design tokens (CSS variables): colors, fonts, spacing
+   2. Base styles: these apply to ALL screens, phones first
+   3. Components: header, hero, cards, skills, form, footer
+   4. @media (min-width: 768px)  -> tablet changes only
+   5. @media (min-width: 1024px) -> desktop changes only
+   ========================================================== */
+
+
+/* ---------- 1. DESIGN TOKENS ---------- */
+/* Change a value here and it updates everywhere it's used. */
+.container {
+    /* Light theme */
+    --bg: #f7f7fb;
+    --surface: #ffffff;
+    --text: #1d1d2b;
+    --muted: #5d5f73;
+    --border: #e4e4ee;
+    --accent: #5b5fdb;          /* one main brand color */
+    --accent-2: #8f94fb;        /* lighter partner for gradients */
+    --accent-soft: #ecedff;     /* tinted background for chips */
+    --on-accent: #ffffff;       /* text color on top of the accent */
+    --shadow: 0 6px 24px rgba(29, 29, 43, 0.08);
+    --logo-tile: #ecedff;       /* logo background */
+    --logo-from: #4f53d1;       /* logo gradient start */
+    --logo-to: #7b80f5;         /* logo gradient end */
+
+    /* Type */
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-heading: "Outfit", var(--font-body);
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+    /* Spacing scale: reuse these instead of random px values */
+    --space-1: 0.5rem;
+    --space-2: 1rem;
+    --space-3: 1.5rem;
+    --space-4: 2rem;
+    --space-5: 3rem;
+    --space-6: 5rem;
+
+    --radius: 14px;
+    --max-width: 1120px;
+    --header-height: 64px;
+}
+
+/* Dark theme: when the checkbox is checked, just swap the colors.
+   Every component reads these variables, so nothing else has to change. */
+#mode-toggle:checked ~ .container {
+    --bg: #0f1020;
+    --surface: #181a2e;
+    --text: #eceefb;
+    --muted: #a3a6c2;
+    --border: #2a2d48;
+    --accent: #8b8ff8;
+    --accent-2: #b4b7ff;
+    --accent-soft: #23264a;
+    --on-accent: #0f1020;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    --logo-tile: #15172b;
+    --logo-from: #6d71f0;
+    --logo-to: #a5a8ff;
+}
+
+
+/* ---------- 2. BASE ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* Stops the sticky header from covering section titles when you click a nav link */
+    scroll-padding-top: var(--header-height);
+}
+
+body {
+    margin: 0;
+}
+
+.container {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.65;
+    transition: background-color 0.3s, color 0.3s;
+    /* "clip" hides the floating blobs that poke past the screen edge,
+       without breaking the sticky header (overflow: hidden would) */
+    overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    margin: 0 0 var(--space-2);
+}
+
+p {
+    margin: 0 0 var(--space-2);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: var(--accent);
+}
+
+/* Hides an element visually but keeps it usable (used for the checkboxes) */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.center {
+    text-align: center;
+    margin-top: var(--space-4);
+}
+
+
+/* ---------- 3. COMPONENTS ---------- */
+
+/* Sections: centred, limited width, sized by their content (no 100vh) */
+.section {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space-5) var(--space-2);
+}
+
+.section-title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);   /* grows smoothly with screen width */
+    text-align: center;
+}
+
+/* Small accent line under each section title */
+.section-title::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 4px;
+    margin: var(--space-1) auto 0;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.section-intro {
+    max-width: 60ch;   /* ~60 characters per line is easiest to read */
+    margin: 0 auto var(--space-4);
+    text-align: center;
+    color: var(--muted);
+}
+
+/* Reusable card */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: var(--space-3);
+}
+
+/* Buttons */
+.button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font: 600 0.95rem var(--font-body);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(91, 95, 219, 0.35);
+}
+
+.button-outline {
+    background: transparent;
+    color: var(--accent);
+}
+
+.button-outline:hover {
+    background: var(--accent-soft);
+}
+
+/* Keyboard users see where they are */
+a:focus-visible,
+.button:focus-visible,
+label:focus-visible {
+    outline: 3px solid var(--accent-2);
+    outline-offset: 3px;
+}
+
+/* --- Header --- */
+#header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-2);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px);    /* frosted-glass effect */
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-right: auto;    /* pushes everything else to the right */
+    text-decoration: none;
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+/* Because the SVG is inline, CSS can style its parts just like HTML */
+.logo-stop-1 {
+    stop-color: var(--logo-from);
+}
+
+.logo-stop-2 {
+    stop-color: var(--logo-to);
+}
+
+.logo-tile {
+    fill: var(--logo-tile);
+    stroke: url(#logo-gradient);
+    stroke-width: 2;
+    transition: fill 0.3s;
+}
+
+.logo-mark {
+    fill: none;
+    stroke: url(#logo-gradient);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.title {
+    font: 700 1.25rem var(--font-heading);
+    color: var(--text);
+}
+
+/* Burger icon made from 3 spans */
+.burger-menu {
+    order: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.burger-menu span {
+    height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Turn the burger into an X when open */
+#toggle:checked + .burger-menu span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+#toggle:checked + .burger-menu span:nth-child(2) {
+    opacity: 0;
+}
+
+#toggle:checked + .burger-menu span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Phone nav: a dropdown panel, hidden until the burger is checked */
+#navbar {
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    display: none;
+}
+
+#toggle:checked ~ #navbar {
+    display: block;
+}
+
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: var(--space-1) 0;
+}
+
+.nav-links a {
+    display: block;
+    padding: 0.75rem var(--space-3);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+/* Dark mode switch */
+.slider {
+    order: 2;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 56px;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.slider svg {
+    display: block;
+}
+
+/* The round knob */
+.slider::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+    z-index: 1;
+}
+
+#mode-toggle:checked ~ .container .slider::before {
+    transform: translateX(26px);
+}
+
+/* --- Hero --- */
+.hero {
+    display: flex;
+    flex-direction: column-reverse;   /* photo on top on phones */
+    align-items: center;
+    gap: var(--space-4);
+    text-align: center;
+    padding-top: var(--space-5);
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    margin-bottom: var(--space-1);
+}
+
+.hero h1 {
+    font-size: clamp(2.25rem, 6vw, 3.75rem);
+}
+
+.lead {
+    font-size: 1.15rem;
+    color: var(--muted);
+    margin-bottom: var(--space-3);
+}
+
+/* "Currently working at" pill */
+.now-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    font-size: 0.95rem;
+    text-align: left;
+    margin-bottom: var(--space-2);
+}
+
+/* Green dot with a ring that grows and fades, like a "live" indicator */
+.pulse {
+    position: relative;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #22c55e;
+    flex-shrink: 0;
+}
+
+.pulse::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: ping 1.8s ease-out infinite;
+}
+
+@keyframes ping {
+    to {
+        scale: 3;
+        opacity: 0;
+    }
+}
+
+/* Work + home locations */
+.locations {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-3);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-1) var(--space-3);
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.locations li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.locations strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.locations svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+}
+
+.social-row,
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+/* White chip behind each icon so dark and coloured icons show in both themes */
+.socialicon {
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid var(--border);
+    transition: transform 0.2s;
+}
+
+.socialicon:hover {
+    transform: translateY(-3px);
+}
+
+.profile-picture {
+    width: min(260px, 70vw);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid var(--bg);   /* gap between the photo and the spinning ring */
+    position: relative;            /* sits above the ring (::before) */
+}
+
+/* --- About --- */
+.about-grid {
+    display: grid;
+    gap: var(--space-4);
+    align-items: center;
+}
+
+.profile-picture2 {
+    width: min(280px, 80%);
+    margin: 0 auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.about-grid p {
+    color: var(--muted);
+    max-width: 65ch;
+}
+
+.about-grid h3 {
+    margin-top: var(--space-3);
+    font-size: 1.1rem;
+}
+
+/* Interest "chips" */
+.tags {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+}
+
+.tags li {
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* --- Skills --- */
+.skills-grid {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.skills-grid h3 {
+    font-size: 1.15rem;
+    margin-bottom: var(--space-3);
+}
+
+.bar + .bar {
+    margin-top: var(--space-2);
+}
+
+.bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+}
+
+.bar-label span:last-child {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* <meter> styling
+   1. appearance: none removes the browser's default look
+   2. Chrome/Edge/Safari and Firefox use different pseudo-elements for the
+      filled part, so we style both (they must be in SEPARATE rules,
+      because a browser drops a whole rule if it doesn't know one selector) */
+.meter-track {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);   /* the empty part of the bar */
+    /* "clip" not "hidden": overflow:hidden secretly makes this a scroll
+       container, and view() would then track IT instead of the page */
+    overflow: clip;
+}
+
+.meter-track meter {
+    display: block;
+    width: 100%;
+    height: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    border: 0;
+}
+
+.meter-track meter::-webkit-meter-bar {
+    background: transparent;
+    border: 0;
+    height: 100%;
+}
+
+.meter-track meter::-webkit-meter-optimum-value {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border-radius: 999px;
+}
+
+.meter-track meter::-moz-meter-bar {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border-radius: 999px;
+}
+
+.circles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: var(--space-3);
+}
+
+.circle-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    font-weight: 500;
+    text-align: center;
+}
+
+/* @property tells the browser --p is a NUMBER (not just text),
+   which is what lets it animate smoothly from 0 to the value */
+@property --p {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+}
+
+/* Circular progress with ONE element: a conic-gradient fills --p percent of the circle */
+.circular-progress {
+    width: 110px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--accent-soft) 0);
+}
+
+/* Inner circle that turns the pie into a ring */
+.circular-progress span {
+    width: 80%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--surface);
+    display: grid;
+    place-items: center;
+    font: 700 1.3rem var(--font-heading);
+    color: var(--accent);
+}
+
+/* --- Card grid (certificates + projects) --- */
+.card-grid {
+    display: grid;
+    grid-template-columns: 1fr;   /* 1 column on phones */
+    gap: var(--space-3);
+}
+
+.certificate-card,
+.project-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+
+.certificate-card:hover,
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 14px 36px rgba(91, 95, 219, 0.25);
+}
+
+.card-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;   /* every image the same shape, so cards line up */
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.project-card:hover .card-image {
+    transform: scale(1.05);
+}
+
+.certificate-card > :not(img),
+.project-card > :not(img) {
+    margin-left: var(--space-3);
+    margin-right: var(--space-3);
+}
+
+.certificate-title,
+.project-title {
+    font-size: 1.15rem;
+    margin-top: var(--space-2);
+    margin-bottom: var(--space-1);
+}
+
+.certificate-details,
+.project-description {
+    color: var(--muted);
+    margin-bottom: var(--space-1);
+}
+
+.certificate-date,
+.project-message {
+    font-size: 0.85rem;
+    color: var(--muted);
+    opacity: 0.85;
+}
+
+.certificate-date {
+    margin-top: auto;   /* pushes the date to the bottom of the card */
+    padding-bottom: var(--space-3);
+}
+
+/* Testing skills come first (order: -1 moves it before its siblings
+   without changing the HTML) */
+.skills-wide {
+    order: -1;
+}
+
+/* Sub-headings inside the Projects section */
+.group-title {
+    font-size: 1.3rem;
+    margin: var(--space-5) 0 var(--space-3);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+/* A line that fills the rest of the row after the heading text */
+.group-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+/* Key numbers on QA project cards */
+.stats {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+    margin-bottom: var(--space-2);
+}
+
+.certificate-org {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: var(--space-1);
+}
+
+/* Compact list of extra certificates: auto-fill makes as many
+   columns as fit, each at least 260px wide. No media query needed! */
+.more-certs {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--space-2);
+}
+
+.more-certs li {
+    display: flex;
+    flex-direction: column;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    background: var(--surface);
+    transition: translate 0.2s, border-color 0.2s;
+}
+
+.more-certs li:hover {
+    translate: 0 -3px;
+    border-color: var(--accent);
+}
+
+.more-title {
+    font-weight: 600;
+}
+
+.more-meta {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+/* Small tech-stack chips on each project card */
+.tech {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0;
+    margin-bottom: var(--space-2);
+}
+
+.tech li {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.project-links {
+    margin-top: auto;   /* pushes links to the bottom so all cards line up */
+    padding-bottom: var(--space-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.project-link {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.project-link:hover {
+    text-decoration: underline;
+}
+
+/* --- Contact form --- */
+.contact-form {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.form-row {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.contact-form .button {
+    align-self: center;
+}
+
+/* --- Footer --- */
+#footer {
+    border-top: 1px solid var(--border);
+    padding: var(--space-4) var(--space-2);
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+#footer p {
+    margin: var(--space-2) 0 0;
+}
+
+
+/* --- Scroll-driven skill animations ---
+   animation-timeline: view() links the animation to SCROLLING instead of time:
+   0% = element just entering the screen, 100% = fully scrolled past.
+   animation-range picks which part of that journey plays the animation.
+   @supports means browsers without this feature skip it and just show full bars. */
+@supports (animation-timeline: view()) {
+    .meter-track meter {
+        animation: reveal-bar linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 45%;
+    }
+
+    .circular-progress {
+        animation: fill-circle linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 45%;
+    }
+}
+
+/* clip-path hides the bar from the right, then uncovers it */
+@keyframes reveal-bar {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* Only "from" is given, so it animates to the --p set in the HTML */
+@keyframes fill-circle {
+    from {
+        --p: 0;
+    }
+}
+
+
+/* ==========================================================
+   CSS ANIMATION SHOWCASE
+   Everything below is pure CSS: no JavaScript at all.
+   ========================================================== */
+
+/* --- 1. Hero entrance: each child rises in, one after another ---
+   --i is a custom property used as a counter for the delay */
+.hero-text > * {
+    animation: rise 0.7s cubic-bezier(.2, .8, .2, 1) both;
+    animation-delay: calc(var(--i, 0) * 120ms + 200ms);
+}
+
+.hero-text > :nth-child(1) { --i: 0; }
+.hero-text > :nth-child(2) { --i: 1; }
+.hero-text > :nth-child(3) { --i: 2; }
+.hero-text > :nth-child(4) { --i: 3; }
+.hero-text > :nth-child(5) { --i: 4; }
+.hero-text > :nth-child(6) { --i: 5; }
+.hero-text > :nth-child(7) { --i: 6; }
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        translate: 0 24px;
+    }
+}
+
+/* --- 2. Typewriter: width grows one character at a time ---
+   "ch" = width of one character in a monospace font, so 19ch = 19 letters.
+   steps(19) jumps instead of sliding, which is what makes it "type". */
+.eyebrow {
+    font-family: var(--font-mono);
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.typewriter {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    vertical-align: bottom;
+    border-right: 2px solid var(--accent);   /* the blinking caret */
+    width: 19ch;
+    animation:
+        typing 1.6s steps(19) 0.6s both,
+        caret 0.8s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0; }
+}
+
+@keyframes caret {
+    50% { border-color: transparent; }
+}
+
+/* --- 3. Shimmering gradient text ---
+   The gradient is painted as a background, clipped to the letters,
+   and its position slides back and forth forever. */
+.gradient-text {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), #ff9ec7, var(--accent));
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 6s ease-in-out infinite alternate;
+}
+
+@keyframes shimmer {
+    to { background-position: 100% 0; }
+}
+
+/* --- 4. Floating blurred blobs behind the hero --- */
+.hero {
+    position: relative;
+    isolation: isolate;   /* keeps the blobs' z-index: -1 inside the hero */
+}
+
+.blobs span {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    /* A radial gradient that fades to transparent looks like a soft glow,
+       and is much lighter for the browser than filter: blur() */
+    background: radial-gradient(circle closest-side, var(--blob), transparent);
+    opacity: 0.5;
+    animation: float 14s ease-in-out infinite alternate;
+}
+
+.blobs span:nth-child(1) {
+    width: 460px; height: 460px;
+    --blob: var(--accent);
+    top: 5%; left: -5%;
+}
+
+.blobs span:nth-child(2) {
+    width: 380px; height: 380px;
+    --blob: #ff9ec7;
+    bottom: 0; right: 10%;
+    animation-duration: 18s;
+    animation-delay: -5s;   /* negative delay = start part-way through */
+}
+
+.blobs span:nth-child(3) {
+    width: 300px; height: 300px;
+    --blob: var(--accent-2);
+    top: 40%; left: 45%;
+    animation-duration: 11s;
+}
+
+@keyframes float {
+    50% { translate: 40px -30px; scale: 1.1; }
+    100% { translate: -30px 20px; scale: 0.95; }
+}
+
+/* --- 5. Spinning gradient ring around the photo ---
+   @property makes --angle animatable, so the conic-gradient can rotate */
+@property --angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.photo-ring {
+    position: relative;
+    border-radius: 50%;
+    animation: popIn 0.8s ease-out both, bob 6s ease-in-out 1s infinite;
+}
+
+.photo-ring::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: conic-gradient(from var(--angle), var(--accent), var(--accent-2), #ff9ec7, transparent 70%, var(--accent));
+    animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+    to { --angle: 360deg; }
+}
+
+@keyframes bob {
+    50% { translate: 0 -12px; }
+}
+
+/* --- 6. Logo draws itself on page load ---
+   pathLength="1" (in the HTML) makes every path "1 unit" long,
+   so a dash of 1 with offset 1 = invisible, offset 0 = fully drawn */
+.logo-mark path {
+    stroke-dasharray: 1;
+    animation: draw 1.2s ease-out 0.3s both;
+}
+
+.logo-mark path:nth-child(2) { animation-delay: 0.45s; }
+.logo-mark path:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}
+
+.brand:hover .logo {
+    animation: wiggle 0.5s ease;
+}
+
+@keyframes wiggle {
+    25% { rotate: -8deg; }
+    75% { rotate: 8deg; }
+}
+
+/* --- 7. Nav links: underline grows from the centre --- */
+.nav-links a {
+    position: relative;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    bottom: 4px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    scale: 0 1;   /* squashed to nothing horizontally */
+    transition: scale 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    scale: 1 1;
+}
+
+/* --- 8. Light "shine" that sweeps across buttons and cards on hover --- */
+.button,
+.project-card,
+.certificate-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.button::after,
+.project-card::after,
+.certificate-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: skewX(-20deg);
+    pointer-events: none;   /* so it never blocks clicks */
+}
+
+.button:hover::after,
+.project-card:hover::after,
+.certificate-card:hover::after {
+    left: 130%;
+    transition: left 0.7s ease;
+}
+
+/* Interest chips pop on hover */
+.tags li {
+    transition: translate 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.tags li:hover {
+    translate: 0 -3px;
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+/* Smooth theme switch for cards and inputs too */
+.card,
+#header,
+.contact-form input,
+.contact-form textarea {
+    transition: background-color 0.3s, border-color 0.3s, transform 0.25s, box-shadow 0.25s;
+}
+
+/* --- 9. Scroll-driven effects (Chrome/Edge; others just skip them) --- */
+@supports (animation-timeline: scroll()) {
+
+    /* Reading-progress bar under the header: scroll() = whole-page scroll */
+    #header::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2), #ff9ec7);
+        transform-origin: left;
+        animation: grow-x linear both;
+        animation-timeline: scroll(root);
+    }
+
+    /* Titles, cards and the about section fade + slide in as they enter.
+       We animate "translate" (not "transform") so it doesn't fight the
+       cards' hover "transform". */
+    .section-title,
+    .section-intro,
+    .card,
+    .about-grid > * {
+        animation: reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 25%;
+    }
+}
+
+@keyframes grow-x {
+    from { scale: 0 1; }
+    to { scale: 1 1; }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        translate: 0 40px;
+        scale: 0.96;
+    }
+}
+
+
+/* ---------- 4. TABLET (768px and up) ---------- */
+/* Only what CHANGES goes here. Everything above still applies. */
+@media (min-width: 768px) {
+    .section {
+        padding: var(--space-6) var(--space-4);
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .skills-wide {
+        grid-column: 1 / -1;   /* span every column of the grid */
+    }
+
+    .form-row {
+        grid-template-columns: 1fr 1fr;   /* name + email side by side */
+    }
+
+    .about-grid {
+        grid-template-columns: 280px 1fr;
+    }
+
+    .profile-picture2 {
+        width: 100%;
+    }
+}
+
+
+/* ---------- 5. DESKTOP (1024px and up) ---------- */
+@media (min-width: 1024px) {
+    #header {
+        padding: 0 var(--space-4);
+    }
+
+    /* Hide the burger and show the nav inline */
+    .burger-menu {
+        display: none;
+    }
+
+    #navbar {
+        position: static;
+        display: block;
+        background: none;
+        border: 0;
+        box-shadow: none;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: var(--space-1);
+        padding: 0;
+    }
+
+    .nav-links a {
+        padding: 0.4rem 0.8rem;
+        border-radius: 999px;
+    }
+
+    .nav-links a:hover {
+        background: var(--accent-soft);
+    }
+
+    /* Hero: text left, photo right, fills most of the first screen */
+    .hero {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+        min-height: min(calc(90vh - var(--header-height)), 760px);
+    }
+
+    .hero-actions,
+    .social-row,
+    .locations {
+        justify-content: flex-start;
+    }
+
+    .profile-picture {
+        width: 340px;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* The QA group has 4 cards, so 2 per row looks balanced */
+    .card-grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Respect people who turn off animations in their OS settings */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
