@@ -404,6 +404,80 @@ label:focus-visible {
     margin-bottom: var(--space-3);
 }
 
+/* "Currently working at" pill */
+.now-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    font-size: 0.95rem;
+    text-align: left;
+    margin-bottom: var(--space-2);
+}
+
+/* Green dot with a ring that grows and fades, like a "live" indicator */
+.pulse {
+    position: relative;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #22c55e;
+    flex-shrink: 0;
+}
+
+.pulse::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: ping 1.8s ease-out infinite;
+}
+
+@keyframes ping {
+    to {
+        scale: 3;
+        opacity: 0;
+    }
+}
+
+/* Work + home locations */
+.locations {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-3);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-1) var(--space-3);
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.locations li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.locations strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.locations svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 .hero-actions {
     display: flex;
     flex-wrap: wrap;
@@ -894,6 +968,8 @@ label:focus-visible {
 .hero-text > :nth-child(3) { --i: 2; }
 .hero-text > :nth-child(4) { --i: 3; }
 .hero-text > :nth-child(5) { --i: 4; }
+.hero-text > :nth-child(6) { --i: 5; }
+.hero-text > :nth-child(7) { --i: 6; }
 
 @keyframes rise {
     from {
@@ -1232,7 +1308,8 @@ label:focus-visible {
     }
 
     .hero-actions,
-    .social-row {
+    .social-row,
+    .locations {
         justify-content: flex-start;
     }
 
